@@ -1,5 +1,7 @@
 package ru.kalachikova.bookdepository;
 
+import static androidx.constraintlayout.helper.widget.MotionEffect.TAG;
+
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -7,42 +9,69 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CompoundButton;
 import android.widget.EditText;
 import androidx.fragment.app.Fragment;
+import android.widget.CheckBox;
+import android.widget.TextView;
+
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+import java.util.UUID;
 
 public class BookFragment extends Fragment {
+    private static final String ARG_BOOK_ID = "book_id";
 
-    private static final String TAG = "BookFragment";
     private Book mBook;
     private EditText mTitleField;
+    private CheckBox mReadedCheckBox;
+
+    public static BookFragment newInstance(UUID bookId) {
+        Bundle args = new Bundle();
+        args.putSerializable(ARG_BOOK_ID, bookId);
+        BookFragment fragment = new BookFragment();
+        fragment.setArguments(args);
+        return fragment;
+    }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Log.d(TAG, "onCreate() вызван");
-        mBook = new Book();
+        // Получаем ID книги из аргументов
+        UUID bookId = (UUID) getArguments().getSerializable(ARG_BOOK_ID);
+        mBook = BookLab.get(getActivity()).getBook(bookId);
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        Log.d(TAG, "onCreateView() вызван");
-        View view = inflater.inflate(R.layout.fragment_book, container, false);
-        mTitleField = view.findViewById(R.id.book_title);
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        View v = inflater.inflate(R.layout.fragment_book, container, false);
+
+        mTitleField = v.findViewById(R.id.book_title);
+        mTitleField.setText(mBook.getTitle());
         mTitleField.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 mBook.setTitle(s.toString());
-                Log.d(TAG, "Название книги: " + mBook.getTitle());
             }
-
-            @Override
-            public void afterTextChanged(Editable s) {}
+            @Override public void afterTextChanged(Editable s) {}
         });
-        return view;
+
+        // Вывод даты
+        TextView dateTextView = v.findViewById(R.id.book_date);
+        if (dateTextView != null) {
+            SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
+            dateTextView.setText(sdf.format(mBook.getDate()));
+        }
+
+        mReadedCheckBox = v.findViewById(R.id.book_readed);
+        mReadedCheckBox.setChecked(mBook.isReaded());
+        mReadedCheckBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                mBook.setReaded(isChecked);
+            }
+        });
+
+        return v;
     }
 
     @Override
@@ -90,4 +119,3 @@ public class BookFragment extends Fragment {
         Log.d(TAG, "onDetach() вызван");
     }
 }
-

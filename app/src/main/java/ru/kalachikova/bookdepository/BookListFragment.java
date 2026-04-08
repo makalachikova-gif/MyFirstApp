@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 import java.text.SimpleDateFormat;
 import java.util.Locale;
+import android.content.Intent;
 
 public class BookListFragment extends Fragment {
     private RecyclerView mBookRecyclerView;
@@ -30,6 +31,12 @@ public class BookListFragment extends Fragment {
         return view;
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        updateUI();
+    }
+
     private void updateUI() {
         BookLab bookLab = BookLab.get(getActivity());
         List<Book> books = bookLab.getBooks();
@@ -43,7 +50,7 @@ public class BookListFragment extends Fragment {
     }
 
     // ViewHolder
-    private class BookHolder extends RecyclerView.ViewHolder {
+    private class BookHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         private Book mBook;
         private TextView mTitleTextView;
         private TextView mDateTextView;
@@ -52,6 +59,9 @@ public class BookListFragment extends Fragment {
         public BookHolder(LayoutInflater inflater, ViewGroup parent) {
             super(inflater.inflate(R.layout.list_item_book, parent, false));
 
+            // Устанавливаем обработчик нажатия на весь элемент списка
+            itemView.setOnClickListener(this);
+
             mTitleTextView = itemView.findViewById(R.id.list_item_book_title_text_view);
             mDateTextView = itemView.findViewById(R.id.list_item_book_date_text_view);
             mReadedCheckBox = itemView.findViewById(R.id.list_item_book_readed_check_box);
@@ -59,13 +69,17 @@ public class BookListFragment extends Fragment {
 
         public void bind(Book book) {
             mBook = book;
-
             mTitleTextView.setText(mBook.getTitle());
-
             SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
             mDateTextView.setText(sdf.format(mBook.getDate()));
-
             mReadedCheckBox.setChecked(mBook.isReaded());
+        }
+
+        @Override
+        public void onClick(View v) {
+            // Создаем интент для запуска BookActivity и передаем ID книги
+            Intent intent = BookActivity.newIntent(getActivity(), mBook.getId());
+            startActivity(intent);
         }
     }
 
