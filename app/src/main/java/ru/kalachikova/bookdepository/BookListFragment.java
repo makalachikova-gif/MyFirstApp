@@ -26,6 +26,8 @@ public class BookListFragment extends Fragment {
         mBookRecyclerView = view.findViewById(R.id.book_recycler_view);
         mBookRecyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
 
+        getParentFragmentManager().setFragmentResultListener("update_date", this, (requestKey, result) -> updateUI());
+
         updateUI();
 
         return view;
@@ -77,8 +79,7 @@ public class BookListFragment extends Fragment {
 
         @Override
         public void onClick(View v) {
-            // Создаем интент для запуска BookActivity и передаем ID книги
-            Intent intent = BookActivity.newIntent(getActivity(), mBook.getId());
+            Intent intent = BookPagerActivity.newIntent(getActivity(), mBook.getId());
             startActivity(intent);
         }
     }

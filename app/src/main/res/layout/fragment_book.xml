@@ -32,6 +32,13 @@
         android:layout_marginBottom="16dp"
         tools:text="01.01.2024"/>
 
+    <Button
+        android:id="@+id/book_date_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Выбрать дату"
+        android:layout_marginTop="8dp"/>
+
     <CheckBox android:id="@+id/book_readed"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

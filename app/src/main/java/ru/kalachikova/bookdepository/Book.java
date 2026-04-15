@@ -10,9 +10,8 @@ public class Book {
     private boolean mReaded;
 
     public Book() {
-        // Генерируем уникальный идентификатор
         mId = UUID.randomUUID();
-        mDate = new Date(); // текущая дата
+        mDate = new Date();
     }
 
     public UUID getId() {
@@ -26,6 +25,7 @@ public class Book {
     public void setTitle(String title) {
         mTitle = title;
     }
+
     public Date getDate() {
         return mDate;
     }

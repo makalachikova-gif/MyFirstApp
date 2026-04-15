@@ -8,37 +8,30 @@ import java.util.UUID;
 public class BookLab {
     private static BookLab sBookLab;
     private List<Book> mBooks;
+    private Context mContext;
 
-    public Book getBook(UUID id) {
-        for (Book book : mBooks) {
-            if (book.getId().equals(id)) {
-                return book;
-            }
-        }
-        return null;
-    }
-    // Закрытый конструктор
     private BookLab(Context context) {
+        mContext = context.getApplicationContext();
         mBooks = new ArrayList<>();
-        // Генерируем 100 тестовых книг
         for (int i = 0; i < 100; i++) {
             Book book = new Book();
             book.setTitle("Книга " + i);
-            // Для каждого второго объекта устанавливаем признак прочтения
             book.setReaded(i % 2 == 0);
             mBooks.add(book);
         }
     }
 
-    // Метод для получения экземпляра синглетного класса
     public static BookLab get(Context context) {
         if (sBookLab == null) {
-            sBookLab = new BookLab(context);
+            sBookLab = new BookLab(context.getApplicationContext());
         }
         return sBookLab;
     }
 
-    public List<Book> getBooks() {
-        return mBooks;
+    public List<Book> getBooks() { return mBooks; }
+
+    public Book getBook(UUID id) {
+        for (Book book : mBooks) if (book.getId().equals(id)) return book;
+        return null;
     }
 }

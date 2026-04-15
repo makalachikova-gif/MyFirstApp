@@ -16,7 +16,7 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".BookActivity" android:exported="false" />
+        <activity android:name=".BookPagerActivity" android:exported="false" />
     </application>
 </manifest>
 
