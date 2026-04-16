@@ -46,4 +46,17 @@
         android:layout_height="wrap_content"
         android:text="Прочитана"
         android:textSize="16sp"/>
+
+    <Button android:id="@+id/book_report"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/book_report_text"
+        android:drawableLeft="@android:drawable/ic_menu_send"
+        android:padding="12dp" />
+
+    <Button
+        android:id="@+id/book_web_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/open_in_browser" />
 </LinearLayout>
